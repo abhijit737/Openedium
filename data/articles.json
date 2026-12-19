@@ -1,0 +1,59 @@
+[
+  {
+    "id": "open-web-publishing-2026",
+    "title": "Why Open-Access Technical Writing Still Matters",
+    "subtitle": "How independent blogs, RSS feeds, and Friend Links keep knowledge accessible to everyone.",
+    "author": "Aarav Mehta",
+    "authorHandle": "@aaravm",
+    "publishedAt": "2026-12-10T09:00:00.000Z",
+    "tags": [
+      "Technology",
+      "Open Web",
+      "Writing"
+    ],
+    "source": "community",
+    "canonicalUrl": "",
+    "isMeteredPreview": false,
+    "claps": 142,
+    "readingTime": 4,
+    "contentHtml": "<p>The best technical writing has always traveled through open channels: personal blogs, engineering handbooks, and RSS feeds. When an author shares an idea freely, a student in any part of the world can debug a problem at 2 a.m. without hitting a subscription wall.</p><h2>How Legal Free Reading Works on Medium</h2><p>Even on subscription platforms like Medium, authors have built-in ways to share their work openly:</p><ul><li><strong>Non-metered stories:</strong> Authors can choose not to place an article behind the Partner Program paywall, making the full text available in their public RSS feed.</li><li><strong>Friend Links:</strong> Every Medium author can generate an official Friend Link (containing a <code>?sk=</code> token) that grants anyone free, legal access to a member-only story.</li><li><strong>Official RSS Feeds:</strong> Every Medium profile (<code>medium.com/feed/@username</code>) and publication exposes a public RSS feed for open readers.</li></ul><blockquote>Open publishing isn't about taking away an author's choice—it's about celebrating and aggregating the writing that authors intentionally share with the world.</blockquote><p>Use <strong>OpenRead</strong> to publish your own distraction-free essays, or import any public Medium RSS feed and Friend Link into one calm reading room.</p>"
+  },
+  {
+    "id": "calm-typography-for-longform",
+    "title": "Designing Calm Interfaces for Long-Form Reading",
+    "subtitle": "Line length, vertical rhythm, and why 68ch is the sweet spot for comprehension.",
+    "author": "Elena Rostova",
+    "authorHandle": "@erostova",
+    "publishedAt": "2026-12-12T14:30:00.000Z",
+    "tags": [
+      "Design",
+      "Typography",
+      "UX"
+    ],
+    "source": "community",
+    "canonicalUrl": "",
+    "isMeteredPreview": false,
+    "claps": 98,
+    "readingTime": 3,
+    "contentHtml": "<p>Most modern web pages are built for skimming, not reading. Sidebars, floating banners, and dense grids compete for your peripheral vision while you're trying to follow a single thread of thought.</p><h2>Three Rules for Comfortable Reading</h2><ol><li><strong>Constrain measure:</strong> Keep body text between 60 and 72 characters per line so the eye never loses its place on the return sweep.</li><li><strong>Generous line height:</strong> A line-height of 1.65 to 1.75 gives serif letterforms room to breathe.</li><li><strong>High-contrast, warm surfaces:</strong> Pure <code>#000000</code> on <code>#FFFFFF</code> can feel harsh; softening to deep charcoal on warm paper reduces eye strain.</li></ol><p>When the interface disappears, the writing takes center stage.</p>"
+  },
+  {
+    "id": "pragmatic-api-resilience",
+    "title": "Pragmatic Patterns for Resilient HTTP Integrations",
+    "subtitle": "Timeouts, content sanitization, and graceful degradation when fetching external feeds.",
+    "author": "Dev Patel",
+    "authorHandle": "@devpatel",
+    "publishedAt": "2026-12-15T11:15:00.000Z",
+    "tags": [
+      "Engineering",
+      "Backend",
+      "Architecture"
+    ],
+    "source": "community",
+    "canonicalUrl": "",
+    "isMeteredPreview": false,
+    "claps": 76,
+    "readingTime": 5,
+    "contentHtml": "<p>Whenever your application fetches third-party content—such as RSS feeds or public web pages—you are trusting external servers with your latency and security boundaries.</p><h2>Essential Safeguards</h2><ul><li><strong>Validate URLs strictly:</strong> Only allow <code>https:</code> protocols and block private network ranges to prevent SSRF.</li><li><strong>Sanitize all HTML:</strong> Never render raw external HTML directly into the DOM. Strip scripts, event handlers, and unsafe attributes on the server before storing or serving.</li><li><strong>Respect origin boundaries:</strong> Honor paywalls and access controls. If a remote resource only exposes a preview, surface the preview cleanly with a canonical link back to the source.</li></ul><pre><code>const cleanHtml = sanitizeHtml(rawHtml, {\n  allowedTags: ['p', 'h2', 'h3', 'blockquote', 'pre', 'code', 'ul', 'ol', 'li', 'a'],\n  allowedAttributes: { a: ['href', 'target', 'rel'] }\n});</code></pre><p>Simple, defensive defaults keep your reader fast, safe, and respectful of publishers.</p>"
+  }
+]

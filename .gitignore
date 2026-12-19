@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+data/*.db
+data/visits.json
+data/supporters.json
+*.log
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies

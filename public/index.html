@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Openedium — Free Open-Access Reading &amp; Publishing</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="description" content="Openedium is a 100% free, ad-free open-access reading and publishing platform for Technology, Programming, Life, Society, Culture, and Business articles." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:site_name" content="Openedium" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Openedium — Free Open-Access Reading & Publishing" />
+  <meta property="og:description" content="Read and publish free, ad-free articles across Technology, Programming, Life, Society, Culture, and Business." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Openedium — Free Open-Access Reading & Publishing" />
+  <meta name="twitter:description" content="100% free, ad-free open-access reading and publishing platform." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="homeBtn" role="button" tabindex="0">
+        <span class="brand-mark">O</span>
+        <span class="brand-name">Openedium</span>
+      </div>
+
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Search articles, authors, or tags..." aria-label="Search articles" />
+      </div>
+
+      <nav class="nav-actions">
+        <button class="btn btn-coffee" id="coffeeBtn" title="Support Openedium">
+          ☕ Buy Me a Coffee
+        </button>
+        <button class="btn btn-ghost" id="importMediumBtn" title="Paste URL link here to read the article">
+          Paste URL Link to Read
+        </button>
+        <button class="btn btn-primary" id="writeBtn">Write</button>
+        <button class="btn btn-ghost" id="adminLoginBtn" title="Superuser Login">Superuser</button>
+        <button class="btn btn-ghost hidden" id="adminStatsBtn" title="Visitor Statistics & Moderation">📊 Stats</button>
+        <button class="btn btn-ghost hidden" id="adminLogoutBtn" title="Exit Superuser Mode">Logout</button>
+        <button class="btn btn-icon" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle theme">
+          ◐
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="feedView">
+    <section class="hero-banner">
+      <div>
+        <h1>Read &amp; publish freely.</h1>
+        <p>
+          An open-access reading room for independent essays, plus legal aggregation of public Medium RSS feeds and author-shared Friend Links.
+        </p>
+      </div>
+      <div class="source-tabs" role="tablist">
+        <button class="tab-btn active" data-source="all">All Stories</button>
+        <button class="tab-btn" data-source="community">Openedium</button>
+        <button class="tab-btn" data-source="bookmarked">Saved</button>
+      </div>
+    </section>
+
+    <div class="posttype-bar">
+      <div class="posttype-pills" id="postTypeStrip"></div>
+      <button type="button" class="btn btn-ghost" id="toggleTopicsBtn">🎯 All Topics</button>
+    </div>
+    <div id="topicsCatalogPanel" class="topics-catalog hidden"></div>
+    <div class="tag-strip" id="tagStrip"></div>
+
+    <section class="articles-list" id="articlesList">
+      <div class="loading-state">Loading articles...</div>
+    </section>
+  </main>
+
+  <!-- Distraction-free Reader View -->
+  <div class="reader-overlay hidden" id="readerView">
+    <div class="reading-progress" id="readingProgress"></div>
+    <div class="reader-toolbar">
+      <button class="btn btn-ghost" id="backToFeedBtn">← Back to Feed</button>
+      <div class="reader-controls">
+        <button class="btn btn-icon" id="fontDecBtn" title="Decrease font size">A-</button>
+        <button class="btn btn-icon" id="fontIncBtn" title="Increase font size">A+</button>
+        <button class="btn btn-ghost" id="readerBookmarkBtn">Save</button>
+        <button class="btn btn-primary" id="readerClapBtn">👏 <span id="readerClapCount">0</span></button>
+      </div>
+    </div>
+    <article class="reader-article" id="readerContent"></article>
+  </div>
+
+  <!-- Write / Publish Modal -->
+  <div class="modal-backdrop hidden" id="writeModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2>Publish an Open-Access Article</h2>
+        <button class="btn btn-icon close-modal" data-close="writeModal">✕</button>
+      </div>
+      <form id="publishForm" class="modal-body">
+        <div id="publishEditStep" class="publish-step">
+          <input type="text" id="pubTitle" placeholder="Article Title (Mandatory) *" required class="input-title" />
+          <input type="text" id="pubSubtitle" placeholder="Short subtitle or summary (optional)" class="input-field" />
+          <div class="form-row">
+            <input type="text" id="pubAuthor" placeholder="Author name (Mandatory) *" required class="input-field" />
+            <input type="email" id="pubEmail" placeholder="Author email (Mandatory, hidden from public) *" required class="input-field" />
+          </div>
+          <select id="pubPostType" required class="input-field" aria-label="Post Type">
+            <option value="">Select Post Type (Mandatory) *</option>
+            <option value="Technology">Technology</option>
+            <option value="Programming">Programming</option>
+            <option value="Life">Life</option>
+            <option value="Society">Society</option>
+            <option value="Culture">Culture</option>
+            <option value="Business">Business</option>
+          </select>
+          <input type="text" id="pubTags" placeholder="Tags (comma-separated, or click topics below)" class="input-field" />
+          <div id="pubSuggestedTags" class="suggested-tags hidden"></div>
+          <div class="voice-toolbar">
+            <button type="button" class="btn btn-ghost" id="voiceToggleBtn">🎙️ Voice to Text</button>
+            <select id="voiceLang" class="input-field voice-lang-select" aria-label="Voice language">
+              <option value="en-IN">English (India)</option>
+              <option value="en-US">English (US)</option>
+              <option value="mr-IN">Marathi (मराठी)</option>
+              <option value="hi-IN">Hindi (हिन्दी)</option>
+            </select>
+            <button type="button" class="btn btn-ghost" id="insertLinkBtn">🔗 Add Link</button>
+            <button type="button" class="btn btn-ghost" id="insertImageBtn">🖼️ Add Image</button>
+            <span id="mediaCounter" class="hint-text">Images: 0/10 · Links: 0/20</span>
+            <span id="voiceStatus" class="hint-text"></span>
+          </div>
+          <div id="insertMediaBar" class="insert-media-bar hidden">
+            <input type="text" id="mediaLabelInput" placeholder="Link text (or Image alt)" class="input-field" />
+            <input type="url" id="mediaUrlInput" placeholder="https://..." class="input-field" />
+            <button type="button" class="btn btn-primary" id="confirmMediaInsertBtn">Insert at Cursor</button>
+            <button type="button" class="btn btn-ghost" id="cancelMediaInsertBtn">Cancel</button>
+          </div>
+          <textarea id="pubMarkdown" rows="12" placeholder="Write your story in Markdown... (# Heading, **bold**, `code`, > quote)" required class="input-textarea"></textarea>
+          <div id="publishErrorBox" class="status-box hidden"></div>
+          <div class="modal-footer">
+            <span class="hint-text">Review your article on the preview screen before publishing.</span>
+            <button type="button" class="btn btn-primary" id="previewArticleBtn">Preview Article →</button>
+          </div>
+        </div>
+
+        <div id="publishPreviewStep" class="publish-step hidden">
+          <div class="preview-surface" id="publishPreviewContent"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" id="backToEditBtn">← Back to Edit</button>
+            <button type="submit" class="btn btn-primary">Publish Now</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Legal Medium RSS / Friend Link Modal -->
+  <div class="modal-backdrop hidden" id="mediumModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Read Medium Legally</h2>
+        <button class="btn btn-icon close-modal" data-close="mediumModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="tab-btn active" data-mtab="link">Paste URL Link</button>
+          <button class="tab-btn" data-mtab="rss">Public RSS Feed</button>
+        </div>
+
+        <div id="mtab-link" class="mtab-panel">
+          <p class="hint-text">
+            Paste a free public Medium article URL or an author's official <strong>Friend Link</strong> (<code>?sk=...</code>) here to read the article. Paywalled member-only stories without a Friend Link will not be bypassed.
+          </p>
+          <form id="linkForm" class="inline-form">
+            <input type="url" id="linkInput" placeholder="Paste URL link here to read the article..." required class="input-field" />
+            <button type="submit" class="btn btn-primary">Read Article</button>
+          </form>
+        </div>
+
+        <div id="mtab-rss" class="mtab-panel hidden">
+          <p class="hint-text">
+            Enter a Medium <code>@username</code>, publication slug (e.g. <code>towardsdatascience</code>), or full RSS URL. Non-metered stories load in full; metered stories show their official preview and link to Medium.
+          </p>
+          <form id="rssForm" class="inline-form">
+            <input type="text" id="rssInput" placeholder="@username or https://medium.com/feed/..." required class="input-field" />
+            <button type="submit" class="btn btn-primary">Import Feed</button>
+          </form>
+        </div>
+
+        <div id="mediumStatus" class="status-box hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buy Me a Coffee Modal (QR + Razorpay) -->
+  <div class="modal-backdrop hidden" id="coffeeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>☕ Buy Me a Coffee</h2>
+        <button class="btn btn-icon close-modal" data-close="coffeeModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint-text">
+          This service is <strong>100% free and ad-free</strong> (no ads). To support keeping it running, please donate via <strong>Buy Me a Coffee</strong> using <strong>Internet Banking</strong> or <strong>UPI QR Code</strong>.
+        </p>
+
+        <div class="amount-row">
+          <select id="coffeeCurrency" class="input-field currency-select" aria-label="Currency"></select>
+          <div id="amountPills" class="amount-pills"></div>
+          <input type="number" id="coffeeAmount" min="1" max="100000" value="1" class="input-field amount-custom" aria-label="Custom amount" />
+        </div>
+
+        <div class="form-row">
+          <input type="text" id="supporterName" placeholder="Your name (optional)" class="input-field" />
+          <input type="text" id="supporterMsg" placeholder="Short note (optional)" class="input-field" />
+        </div>
+
+        <div class="modal-tabs coffee-tabs">
+          <button type="button" class="tab-btn active" data-ctab="razorpay">Internet Banking</button>
+          <button type="button" class="tab-btn" data-ctab="qr">UPI QR Code</button>
+        </div>
+
+        <div id="ctab-razorpay" class="ctab-panel">
+          <div class="razorpay-box">
+            <p class="hint-text" id="razorpayDesc">
+              Pay securely via Internet Banking, Debit/Credit Cards, or Wallets.
+            </p>
+            <div class="razorpay-actions">
+              <button type="button" class="btn btn-primary hidden" id="razorpayPayBtn">Pay <span id="rzpAmtText">$1</span> via Internet Banking</button>
+              <a id="razorpayLinkBtn" href="https://razorpay.me/@abhijit3854" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Pay <span id="rzpLinkAmtText">$1</span> via Internet Banking →</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="ctab-qr" class="ctab-panel hidden">
+          <div class="qr-box">
+            <img id="upiQrImg" src="/assets/phonepe-qr.jpg" alt="PhonePe UPI QR Code - Abhijit Mahadeo More" class="qr-img qr-img-phonepe" />
+            <div class="upi-meta">
+              <div class="upi-id-row">
+                <span>Pay to: <strong>Abhijit Mahadeo More</strong></span>
+              </div>
+              <p class="hint-text">Scan this PhonePe QR with PhonePe, GPay, Paytm, or BHIM to donate <span id="qrAmtText">$1</span> (UPI supports INR).</p>
+              <button type="button" class="btn btn-primary" id="confirmUpiBtn">I've Completed UPI Payment</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="coffeeStatus" class="status-box hidden"></div>
+        <div id="supportersWall" class="supporters-wall hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10-Second Skippable Visitor Survey Modal (Single Screen) -->
+  <div class="modal-backdrop hidden" id="visitorSurveyModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2>Quick 10-Second Intro (Optional)</h2>
+        <button type="button" class="btn btn-ghost" id="surveySkipTopBtn">Skip</button>
+      </div>
+      <form id="visitorSurveyForm" class="modal-body">
+        <p class="hint-text">Help us understand our global readers. Everything is optional and skippable.</p>
+
+        <div class="survey-group">
+          <label class="survey-label" for="surveyNation">Nation / Country</label>
+          <select id="surveyNation" class="input-field">
+            <option value="">Select your country (optional)</option>
+          </select>
+          <input type="text" id="surveyNationOther" placeholder="Enter your country" class="input-field hidden" />
+        </div>
+
+        <div class="survey-group">
+          <span class="survey-label">Gender</span>
+          <div class="toggle-group" id="genderToggleGroup">
+            <button type="button" class="toggle-pill" data-val="Male">Male</button>
+            <button type="button" class="toggle-pill" data-val="Female">Female</button>
+            <button type="button" class="toggle-pill" data-val="Other">Other</button>
+          </div>
+        </div>
+
+        <div class="survey-group">
+          <span class="survey-label">Profession</span>
+          <div class="toggle-group" id="professionToggleGroup">
+            <button type="button" class="toggle-pill" data-val="Founder">Founder</button>
+            <button type="button" class="toggle-pill" data-val="Entrepreneur">Entrepreneur</button>
+            <button type="button" class="toggle-pill" data-val="Software Developer">Software Developer</button>
+            <button type="button" class="toggle-pill" data-val="Architect">Architect</button>
+            <button type="button" class="toggle-pill" data-val="Builder">Builder</button>
+            <button type="button" class="toggle-pill" data-val="Consultant">Consultant</button>
+            <button type="button" class="toggle-pill" data-val="Contractor">Contractor</button>
+            <button type="button" class="toggle-pill" data-val="Writer">Writer</button>
+            <button type="button" class="toggle-pill" data-val="Scientist">Scientist</button>
+            <button type="button" class="toggle-pill" data-val="Researcher">Researcher</button>
+            <button type="button" class="toggle-pill" data-val="Other">Other</button>
+          </div>
+          <input type="text" id="surveyProfessionOther" placeholder="Enter your profession" class="input-field hidden" />
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="surveySkipBtn">Skip for now</button>
+          <button type="submit" class="btn btn-primary">Submit &amp; Continue Reading</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Superuser Login Modal -->
+  <div class="modal-backdrop hidden" id="adminLoginModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Superuser Access</h2>
+        <button class="btn btn-icon close-modal" data-close="adminLoginModal">✕</button>
+      </div>
+      <form id="adminLoginForm" class="modal-body">
+        <p class="hint-text">Enter the Superuser passcode to manage articles (keep/remove) and view visitor statistics.</p>
+        <input type="password" id="adminPasswordInput" placeholder="Superuser passcode (default: admin123)" required class="input-field" />
+        <div id="adminLoginStatus" class="status-box hidden"></div>
+        <div class="modal-footer">
+          <span class="hint-text">Role: Superadmin</span>
+          <button type="submit" class="btn btn-primary">Sign In as Superuser</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Superuser Statistics & Moderation Modal -->
+  <div class="modal-backdrop hidden" id="adminStatsModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h2>📊 Superuser Dashboard &amp; Visitor Statistics</h2>
+        <button class="btn btn-icon close-modal" data-close="adminStatsModal">✕</button>
+      </div>
+      <div class="modal-body stats-modal-body" id="adminStatsBody">
+        <div class="loading-state">Loading statistics...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
